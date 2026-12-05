@@ -1,0 +1,98 @@
+# Using a device
+
+Once a phone is online, the console is the interface. This page covers what you can do
+with it day to day.
+
+## The terminal
+
+Open a device and choose **Terminal**. The session is a shell inside the Debian
+container, running under `tmux`, so a dropped connection does not kill your work:
+reconnect and reattach.
+
+A terminal is **scoped to the person who opened it**. The server resolves their role,
+the device's tier and any per-device grant, and sends the result with the session. The
+device enforces it, and the CLI shows it. If the resolution is empty, the session is
+refused.
+
+## The on-device CLI
+
+Inside the container, `vyzorix` is the front door to the phone's own APIs:
+
+```bash
+vyzorix                 # who you are, and the commands you may run
+vyzorix whoami          # identity, role, organization, expiry
+vyzorix battery         # one call — JSON out, non-zero on failure
+vyzorix camera --help   # a command's own help
+```
+
+Run it bare and it groups the commands by area — Hardware, Connectivity, Telephony,
+Apps, Device, System — and shows only the ones your session may call. The rest are
+dimmed, so you can see what exists and what is out of scope.
+
+Every command prints JSON and exits non-zero on failure, so it works from a shell and
+from a script.
+
+## Applications
+
+Apps live in `/home/apps/<name>` and are managed by the container's supervisor and the
+`app-*` commands:
+
+```bash
+app-list                 # what is installed, and what is running
+app-start dashboard      # start one now
+app-create myapp         # scaffold a new app folder
+```
+
+A deploy creates or updates the app for you. The supervisor restarts an app that
+exits, and `autostart` brings it up with the container.
+
+## Docker
+
+Docker is not bundled; the device installs it on demand when you ask for it:
+
+```bash
+vyzorix container_runtime_set runtime=runsc docker=true
+vyzorix container_runtime          # poll until provisioning.state is "ready"
+```
+
+When it is ready, open a new terminal (an existing shell keeps the runtime it started
+with) and use `docker` as usual.
+
+## USB
+
+A phone can act as a USB host for devices attached to it. The bridge exposes the
+attached hardware to the container:
+
+```bash
+vyzorix usb_state           # what is attached, with ids and permission state
+vyzorix usb_attach <name>   # open a device and hold it for the container
+vyzorix usb_detach <name>   # release it
+vyzorix usb_descriptors <name>
+vyzorix usb_control_transfer ...
+vyzorix usb_bulk ...
+```
+
+`usb_attach` and the transfer calls are write operations; they need the appropriate
+grant. A kernel driver may need to be detached before an interface can be claimed.
+
+## Telemetry
+
+The agent reports CPU, memory, battery, thermal, network, storage and per-app usage
+without any setup. The console turns those samples into charts and feeds alert rules.
+If a device stops reporting, the device page says when it was last seen.
+
+## Sharing
+
+To let someone else use the device, invite them to the organization and scope their
+access — see [Accounts and sharing](accounts.md). They see only what their role and
+grants allow, and you can revoke access without re-enrolling the phone.
+
+## Troubleshooting
+
+| Symptom | Check |
+|:--|:--|
+| The device shows offline | The foreground-service notification is still present, and the phone has network. |
+| The container stops overnight | Battery optimisation is off for the app, and "pause app activity if unused" is disabled. |
+| The terminal disconnects | Reconnect; the shell is in `tmux` and reattaches. |
+| Docker is missing | Run `vyzorix container_runtime_set docker=true` and wait for `ready`. |
+| A command is refused | The session's role or grant does not include it; the CLI dims what is out of scope. |

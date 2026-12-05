@@ -1,27 +1,38 @@
 # Vyzorix
 
-**A self-hosted control plane for the Android devices you own.**
+**A personal Linux server on an Android phone you already own.**
 
-Vyzorix enrols Android devices, runs signed commands, streams telemetry and logs, raises
-alerts, and ships apps through a real build-and-deploy pipeline — on a server you run.
-It is GPL-3.0, works with SQLite or Turso, and never requires a vendor cloud.
+Vyzorix turns one to five phones you already own into a small estate of Linux
+machines you can reach from anywhere: a real Debian shell, your own applications, the
+phone's APIs as commands, telemetry and alerts, and a deploy pipeline that ships signed
+artifacts to the device.
 
-> **Status:** the server, CLI, ARM64 builder and Android agent are available now. The web
-> console launches in **January 2027**.
+It is a personal tool. It is not an MDM, it is not a device farm, and it is not
+production infrastructure.
 
----
+## What you get
 
-## The ecosystem
+- **A Linux box on a phone.** A Debian userspace under `proot`, a terminal from any
+  browser, and `tmux` so a dropped connection does not kill your work.
+- **Your own apps.** Declare an app in `vyzorix.toml`; the device verifies the signed
+  config, checks every digest, and installs atomically.
+- **The phone's APIs as commands.** Camera, battery, Wi-Fi, sensors, USB and more,
+  through the on-device `vyzorix` CLI.
+- **Telemetry and alerts.** CPU, memory, battery, thermal, network and storage, with
+  alert rules, silences, escalation and on-call routing.
+- **Sharing with permissions.** Invite someone, scope their access to one device, and
+  revoke it at any time.
+- **No vendor cloud.** The server, console, CLI and builder are yours.
 
-| Repository | What it does | Stack |
+## The pieces
+
+| Repository | What it is | Stack |
 |:--|:--|:--|
-| [`vyzorix-server`](https://github.com/Vyzorix/vyzorix-server) | The Go server, REST + GraphQL API, React console, API client and UI kit. | Go, React, TypeScript |
-| [`vyzorix-cli`](https://github.com/Vyzorix/vyzorix-cli) | The `vyzorix` command: login, deploy, secrets, logs, exit codes. | Go |
-| [`vyzorix-spec`](https://github.com/Vyzorix/vyzorix-spec) | The `vyzorix.toml` manifest specification and validators. | CUE / JSON Schema |
-| [`vyzorix-builder`](https://github.com/Vyzorix/vyzorix-builder) | Cross-compiles app artifacts for ARM64 and publishes them to an OCI registry. | C++17 |
-| [`vyzorix-android`](https://github.com/Vyzorix/vyzorix-android) | The Android agent, device runtime and app container. | Kotlin / Android |
-
-## How it fits together
+| [`vyzorix-server`](https://github.com/Vyzorix/vyzorix-server) | The control plane: REST + GraphQL API, web console, deploy signing. | Go, React |
+| [`vyzorix-android`](https://github.com/Vyzorix/vyzorix-android) | The Android agent, device runtime and Debian container. | Kotlin, C++ |
+| [`vyzorix-cli`](https://github.com/Vyzorix/vyzorix-cli) | The deploy CLI: login, build, deploy, secrets. | Go |
+| [`vyzorix-builder`](https://github.com/Vyzorix/vyzorix-builder) | Cross-compiles artifacts and publishes them for the device. | C++17 |
+| [`vyzorix-spec`](https://github.com/Vyzorix/vyzorix-spec) | The shared `vyzorix.toml` schema. | CUE / JSON Schema |
 
 ```text
   vyzorix.toml            vyzorix CLI              vyzorix-builder
@@ -34,54 +45,40 @@ It is GPL-3.0, works with SQLite or Turso, and never requires a vendor cloud.
                               ┌─────────────────────────┼─────────────────────────┐
                               ▼                         ▼                         ▼
                        Android devices           Web console                Alerts & audit
-                    (agent + app container)      (/app, Jan 2027)        telemetry · logs · paging
+                    (agent + app container)      (/app)              telemetry · logs · paging
 ```
 
-The manifest is the source of truth. The CLI talks to the server, the builder produces the
-bytes the manifest references, and the server signs every command before a device acts on it.
-
-## What it does
-
-- **Fleet enrolment** — approve devices from an inbox, group and tag them, and keep per-device
-  settings and alert thresholds in one place.
-- **Signed commands** — every command is HMAC-signed per device. High-risk actions require a
-  confirmation token, MFA or a fresh step-up proof.
-- **Telemetry, logs and alerts** — CPU, memory, battery, thermal, network and storage samples
-  feed dashboards, logs and org-scoped alert rules with silences, escalation and on-call.
-- **A real deploy pipeline** — `vyzorix.toml` → CLI → ARM64 builder → OCI artifact → rollout,
-  with credentials scoped to one device and secrets delivered over an encrypted channel.
-- **Multi-tenant by default** — organisations, roles, resource-level grants, temporary
-  elevations and a full access audit.
-- **Self-hosted** — one Go binary with SQLite, or Turso for a managed database. Docker Compose,
-  Render and bare-metal instructions are in the docs.
-
-## Quick start
-
-```bash
-git clone https://github.com/Vyzorix/vyzorix-server.git
-cd vyzorix-server
-cp .env.example .env
-docker compose up
-```
-
-The API listens on `http://localhost:3000`; the console is served at `/app` once it is live.
-Until then, the REST API and the CLI are the supported surfaces.
+The manifest is the source of truth. The CLI talks to the server, the builder produces
+the bytes the manifest references, and the server signs every command before a device
+acts on it.
 
 ## Documentation
 
-- [Platform overview](DOCUMENTATION/VYZORIX_PLATFORM_OVERVIEW.md)
-- [Architecture](DOCUMENTATION/ARCHITECTURE.md)
-- [Deploy pipeline](DOCUMENTATION/DEPLOY_PIPELINE.md)
-- [Manifest reference](DOCUMENTATION/MANIFEST_REFERENCE.md)
-- [Authentication](DOCUMENTATION/AUTHENTICATION.md)
-- [Alerting](DOCUMENTATION/ALERTING.md)
-- [Documentation index](DOCUMENTATION/README.md)
+The verified public documentation lives in [`docs/`](docs/README.md):
+
+| Area | Pages |
+|:--|:--|
+| Start here | [What Vyzorix is](docs/overview.md) |
+| Server | [The server](docs/server.md), [Self-hosting](docs/self-hosting.md), [Accounts and sharing](docs/accounts.md), [Deploying](docs/deploy.md) |
+| Android | [The Android service](docs/android.md), [Using a device](docs/android-usage.md), [The container](docs/container.md) |
+| Tools | [The CLIs](docs/cli.md), [The builder](docs/builder.md) |
+| Reference | [The manifest](docs/manifest.md), [Error codes](docs/errors.md) |
+
+The same pages are published at **<https://vyzorix.github.io/documentation/>**.
+
+## Status
+
+The server, the deploy CLI, the ARM64 builder and the Android agent are available now.
+The web console launches in **January 2027**.
+
+> **Self-hosting note.** The `vyzorix-server` repository becomes private after launch.
+> Clone or fork it while it is public if you want to self-host from source.
 
 ## Security
 
-Please do not open a public issue for a vulnerability. See [SECURITY.md](SECURITY.md) for the
-private reporting channel.
+Please do not open a public issue for a vulnerability. See [SECURITY.md](SECURITY.md)
+for the private reporting channel.
 
-## License
+## Licence
 
 GPL-3.0. See [LICENSE](LICENSE).

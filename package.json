@@ -1,0 +1,14 @@
+{
+  "name": "vyzorix-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public documentation for Vyzorix",
+  "scripts": {
+    "build": "node tools/build-docs.mjs",
+    "build:docs": "node tools/build-docs.mjs"
+  },
+  "devDependencies": {
+    "markdown-it": "^14.3.0"
+  }
+}
