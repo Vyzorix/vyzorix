@@ -27,6 +27,10 @@ devices/
 The folder name is the device id. Each device file is one resource, and each `[[app]]`
 block inside it is one application.
 
+> **Provisioning installs artifacts; it does not compile them.** Build the app for the
+> device's architecture first with [`vyzorix-builder`](builder.md), then reference the
+> published artifact by URL and `sha256` in the device file.
+
 ## Set it up in four steps
 
 ### 1. Add a connection

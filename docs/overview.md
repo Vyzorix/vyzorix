@@ -60,13 +60,15 @@ couple of test units — not for large estates and not for company-owned phones.
 
 ## How a change reaches a phone
 
-1. You write a `vyzorix.toml` that says what should run on one device.
-2. The CLI validates it against your server's schema and uploads it.
-3. The server checks that you may deploy to that device, compiles the manifest, signs
+1. The builder compiles your project into an **ARM64 artifact** and publishes it.
+2. You write a `vyzorix.toml` that names that artifact and says what should run on one
+   device.
+3. The CLI validates it against your server's schema and uploads it.
+4. The server checks that you may deploy to that device, compiles the manifest, signs
    it, and keeps the previous version.
-4. The device verifies the signature offline, fetches the artifacts it names, checks
+5. The device verifies the signature offline, fetches the artifacts it names, checks
    each digest, and installs them atomically.
-5. If anything fails, nothing changes.
+6. If anything fails, nothing changes.
 
 The phone can be offline for days and still behave correctly, because the authority to
 run something travels with the signed document rather than being re-checked against a

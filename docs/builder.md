@@ -1,5 +1,9 @@
 # The builder
 
+> **Install this before your first deploy.** `vyzorix build` delegates to the builder;
+> it is what compiles your project into the ARM64 artifact the device runs. Without it,
+> there is nothing to deploy into the container.
+
 `vyzorix-builder` turns a project and a build recipe into the digest-pinned artifacts a
 deploy manifest references: tarballs at a public HTTPS URL, pinned by `sha256`, tagged
 by architecture and kind.

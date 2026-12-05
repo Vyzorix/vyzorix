@@ -34,20 +34,50 @@ expose    = "loopback"
 
 Every field is documented in [The `vyzorix.toml` manifest](manifest.md).
 
+## Before you deploy: install the builder
+
+The deploy CLI does not compile your application. It delegates to
+[`vyzorix-builder`](builder.md), which turns the project into an **ARM64 artifact** the
+phone can run, publishes it, and returns the URL and digest the manifest records.
+
+Install the builder before the first build:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Vyzorix/vyzorix-builder/main/install.sh | sh
+```
+
+`vyzorix build` looks for `vyzorix-builder` on `PATH`, or at `$VYZORIX_BUILDER`. Without
+it, `vyzorix build` and `vyzorix deploy --build` cannot produce an artifact, so there is
+nothing to deploy.
+
+## Build the ARM64 artifact
+
+Point the builder at your project, or let the CLI drive it from a build recipe:
+
+```bash
+vyzorix build --device dev-0001
+```
+
+The builder resolves the device's architecture, cross-compiles for ARM64, publishes the
+artifact, and writes `vyzorix.toml` with the URL, `sha256` and `arch` filled in. See
+[The builder](builder.md) for the runtimes and publishing backends.
+
 ## What happens
 
-1. **You write the manifest.** One device, one or more apps.
-2. **The CLI validates it locally** against your server's published schema, so a typo
+1. **The builder compiles the app.** It produces the ARM64 artifact and publishes it.
+2. **You write the manifest.** One device, one or more apps, each artifact pinned by URL
+   and `sha256`.
+3. **The CLI validates it locally** against your server's published schema, so a typo
    is caught before anything is uploaded.
-3. **The server authorises the deploy.** It checks that you may deploy to that device,
+4. **The server authorises the deploy.** It checks that you may deploy to that device,
    in that organization, with your role and grants.
-4. **The server compiles and signs.** The manifest becomes a signed document. The
+5. **The server compiles and signs.** The manifest becomes a signed document. The
    server keeps the current version and the last good one.
-5. **The device verifies offline.** It checks the signature with the key it already
+6. **The device verifies offline.** It checks the signature with the key it already
    trusts, then fetches the artifacts the document names.
-6. **The device checks every digest and installs atomically.** A failed download or a
+7. **The device checks every digest and installs atomically.** A failed download or a
    digest mismatch changes nothing.
-7. **The app starts** under the container's supervisor, which restarts it if it exits.
+8. **The app starts** under the container's supervisor, which restarts it if it exits.
 
 If the device is offline, the deploy waits. The phone does not need to reach the server
 to know what to run; it needs the signed document and the bytes.

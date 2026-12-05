@@ -64,6 +64,10 @@ delegates to [`vyzorix-builder`](https://github.com/Vyzorix/vyzorix-builder), an
 renders the `vyzorix.toml` manifest from what the builder produced. See
 [The builder](builder.md).
 
+> **Install the builder first.** The CLI compiles nothing itself. `vyzorix build` looks
+> for `vyzorix-builder` on `PATH` or at `$VYZORIX_BUILDER`; without it, there is no
+> ARM64 artifact to deploy.
+
 ## Secrets
 
 ```bash

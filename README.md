@@ -52,6 +52,10 @@ The manifest is the source of truth. The CLI talks to the server, the builder pr
 the bytes the manifest references, and the server signs every command before a device
 acts on it.
 
+**Install the builder before your first deploy.** It is what compiles your application
+into the ARM64 artifact the phone runs; without it, there is nothing to deploy into the
+container.
+
 ## Documentation
 
 The verified public documentation lives in [`docs/`](docs/README.md):
