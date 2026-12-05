@@ -1,22 +1,31 @@
 # Document index
 
-These are the public docs for Vyzorix. They cover what the product does, how to run
-it, how to put a phone online, and how to build and deploy apps to it.
-
-Vyzorix turns an Android phone you already own into a personal Linux server you can
-reach from anywhere. It is built for one to five devices, and it is not production
-infrastructure.
+Every public Vyzorix document, grouped by task. The same list is on the
+[documentation home](README.md).
 
 ## Start here
 
-- [What Vyzorix is](overview.md) — the product in one page, and what it is not.
+- [What Vyzorix is](overview.md) — the product, the pieces, and what it is not.
+- [Using the console](console.md) — every screen, and what it is for.
+- [Glossary](glossary.md) — the words this platform uses.
 
 ## Server
 
-- [The server](server.md) — the control plane, its features, and the console.
-- [Self-hosting](self-hosting.md) — run the server and console yourself.
-- [Accounts and sharing](accounts.md) — organizations, roles, invitations and API keys.
-- [Deploying an application](deploy.md) — from `vyzorix.toml` to a running app.
+- [The server](server.md) — the control plane and its features.
+- [Self-hosting](self-hosting.md) — requirements, configuration and first run.
+- [Accounts and sharing](accounts.md) — organizations, roles, invitations and grants.
+- [Account security](security.md) — sign-in, MFA, passkeys, sessions and step-up.
+- [Personal API keys](api-keys.md) — scopes, quotas, rotation.
+- [Deploying an application](deploy.md) — manifest to running app.
+- [Deploy credentials and secrets](deploy-credentials-and-secrets.md) — CI tokens and the
+  encrypted secret channel.
+
+## Operations
+
+- [Telemetry](telemetry.md) — what is collected, and where to read it.
+- [Alerting](alerting.md) — rules, contact points, routing and on-call.
+- [Updates and OTA](updates.md) — versions and rollouts.
+- [Commands](commands.md) — risk tiers, confirmation and delivery.
 
 ## Automation
 
@@ -25,22 +34,27 @@ infrastructure.
 
 ## Android
 
-- [The Android service](android.md) — install the agent and bring a device online.
+- [The Android service](android.md) — install the agent and bring a phone online.
 - [Using a device](android-usage.md) — terminal, apps, Docker, USB and telemetry.
 - [The Debian container](container.md) — the Linux environment on the phone.
+- [The on-device CLI](device-cli.md) — the full command index.
 
 ## Tools
 
 - [The Vyzorix CLIs](cli.md) — the deploy CLI and the on-device CLI.
-- [The builder](builder.md) — turn a project into a digest-pinned artifact.
+- [The builder](builder.md) — produce a digest-pinned artifact.
+- [The build recipe](build-recipe.md) — `vyzorix.build.toml`, field by field.
 
 ## Reference
 
-- [The `vyzorix.toml` manifest](manifest.md) — every field, explained.
+- [The `vyzorix.toml` manifest](manifest.md) — every field.
 - [Error codes](errors.md) — every code the API can return.
+- [Troubleshooting](troubleshooting.md) — symptom, check, fix.
+- [Release notes](releases.md) — versions and what shipped.
 
----
+## Outside these docs
 
-Vyzorix is licensed under GPL-3.0. The `vyzorix-server` repository becomes private
-after launch; clone or fork it while it is public if you want to self-host from
-source.
+- [The Android agent](https://github.com/Vyzorix/vyzorix-android) — releases and source.
+- [The deploy CLI](https://github.com/Vyzorix/vyzorix-cli) — releases and source.
+- [The builder](https://github.com/Vyzorix/vyzorix-builder) — releases and source.
+- [The manifest spec](https://github.com/Vyzorix/vyzorix-spec) — schema and validators.

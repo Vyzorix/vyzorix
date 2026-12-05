@@ -45,6 +45,8 @@ const GROUPS = [
     docs: [
       { key: 'overview', slug: 'overview', illustration: 'overview' },
       { key: 'README', slug: 'document-index', illustration: 'browse' },
+      { key: 'console', slug: 'console', illustration: 'browse' },
+      { key: 'glossary', slug: 'glossary', illustration: 'browse' },
     ],
   },
   {
@@ -55,7 +57,25 @@ const GROUPS = [
       { key: 'server', slug: 'server', illustration: 'providers' },
       { key: 'self-hosting', slug: 'self-hosting', illustration: 'credentials' },
       { key: 'accounts', slug: 'accounts', illustration: 'access' },
+      { key: 'security', slug: 'security', illustration: 'mfa' },
+      { key: 'api-keys', slug: 'api-keys', illustration: 'serviceAccounts' },
       { key: 'deploy', slug: 'deploy', illustration: 'sources' },
+      {
+        key: 'deploy-credentials-and-secrets',
+        slug: 'deploy-credentials-and-secrets',
+        illustration: 'credentials',
+      },
+    ],
+  },
+  {
+    id: 'operations',
+    title: 'Operations',
+    illustration: 'activity',
+    docs: [
+      { key: 'telemetry', slug: 'telemetry', illustration: 'activity' },
+      { key: 'alerting', slug: 'alerting', illustration: 'members' },
+      { key: 'updates', slug: 'updates', illustration: 'browse' },
+      { key: 'commands', slug: 'commands', illustration: 'providers' },
     ],
   },
   {
@@ -75,6 +95,7 @@ const GROUPS = [
       { key: 'android', slug: 'android', illustration: 'resources' },
       { key: 'android-usage', slug: 'android-usage', illustration: 'activity' },
       { key: 'container', slug: 'container', illustration: 'scheduler' },
+      { key: 'device-cli', slug: 'device-cli', illustration: 'serviceAccounts' },
     ],
   },
   {
@@ -84,6 +105,7 @@ const GROUPS = [
     docs: [
       { key: 'cli', slug: 'cli', illustration: 'serviceAccounts' },
       { key: 'builder', slug: 'builder', illustration: 'mfa' },
+      { key: 'build-recipe', slug: 'build-recipe', illustration: 'sources' },
     ],
   },
   {
@@ -93,6 +115,8 @@ const GROUPS = [
     docs: [
       { key: 'manifest', slug: 'manifest', illustration: 'providers' },
       { key: 'errors', slug: 'errors', illustration: 'credentials' },
+      { key: 'troubleshooting', slug: 'troubleshooting', illustration: 'browse' },
+      { key: 'releases', slug: 'releases', illustration: 'overview' },
     ],
   },
 ];
