@@ -40,19 +40,19 @@ a { color: inherit; }
 .top-nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
 .top-nav a:hover, .top-nav a[aria-current="page"] { color: var(--text); }
 
-.docs-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 80px; }
+.docs-layout { display: grid; grid-template-columns: 285px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 80px; }
 
 .sidebar { position: sticky; top: 82px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 .sidebar::-webkit-scrollbar { width: 6px; }
 .sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
 .sidebar::-webkit-scrollbar-track { background: transparent; }
-.sidebar-home { display: block; margin-bottom: 18px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text); }
+.sidebar-home { display: block; margin-bottom: 20px; font-size: 16px; font-weight: 600; text-decoration: none; color: var(--text); }
 .sidebar-home:hover { color: var(--accent-soft); }
 .nav-group { margin-bottom: 20px; }
-.nav-group > span { display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); }
+.nav-group > span { display: block; margin-bottom: 7px; font-size: 12.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); }
 .nav-group ul { list-style: none; margin: 0; padding: 0; }
 .nav-group li { margin: 0; }
-.nav-group a { display: block; padding: 4px 0 4px 10px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: 13.5px; }
+.nav-group a { display: block; padding: 5px 0 5px 10px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.35; }
 .nav-group a:hover { color: var(--text); }
 .nav-group a[aria-current="page"] { color: var(--text); border-left-color: var(--accent); }
 

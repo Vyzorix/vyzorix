@@ -1,7 +1,10 @@
 # Commands
 
-A command asks one device to do one thing: report its status, wake up, check for an
-update, reboot, reset. Every command is signed, and the dangerous ones are gated.
+A command asks one device to do one thing: report its status, wake up, or check for an
+update. Every command is signed, and the dangerous ones are gated.
+
+The agent defines which commands exist. The console and the API only offer the commands
+a device supports.
 
 ## What happens to a command
 
@@ -22,8 +25,8 @@ update, reboot, reset. Every command is signed, and the dangerous ones are gated
 | `zero` | Pure read, no side effects. | `device.status` |
 | `low` | Minor and reversible. | `device.wake_up`, `device.check_update` |
 | `medium` | Mutates user data. The default for an unclassified command. | — |
-| `high` | System configuration or organization-wide impact. | `device.reboot` |
-| `critical` | Destructive and irreversible. | `device.factory_reset` |
+| `high` | System configuration or organization-wide impact. | Reserved for sensitive operations. |
+| `critical` | Destructive and irreversible. | Reserved for the most sensitive operations. |
 
 ## Confirmation
 

@@ -95,8 +95,8 @@ vyzorix apps info com.example.app
 vyzorix storage
 vyzorix storage volumes
 
-# Container runtime (Docker is installed on demand)
-vyzorix wruntime set docker=true
+# Container runtime (Docker is installed on demand; it needs runsc)
+vyzorix wruntime set runtime=runsc docker=true
 vyzorix wruntime
 vyzorix wboot
 
@@ -106,23 +106,28 @@ vyzorix usb attach <name>
 vyzorix usb ctrl ...
 
 # Wireless debugging (tier 2)
-vyzorix wdbg set code=123456
+vyzorix wdbg set enabled=true code=123456
 vyzorix wdbg shell
 ```
 
 ## Wireless debugging
 
-The second tier is the device's own `adb shell`, reached over Wireless debugging. Enable
-it once in Android's developer options, open "Pair device with pairing code", and pass
-the code:
+The second tier is the device's own `adb shell`, reached over Wireless debugging. It is
+not root: it runs as uid 2000.
+
+1. On the phone, enable **Developer options** and **Wireless debugging**.
+2. Open **Pair device with pairing code** and read the six-digit code.
+3. Pair, then poll:
 
 ```bash
-vyzorix wdbg set code=123456
-vyzorix wdbg            # poll until ready
+vyzorix wdbg set enabled=true code=123456
+vyzorix wdbg shell      # read-only: is it on, and what is provisioning doing
 ```
 
-A re-enable needs no code: the pairing key is kept. `wdbg shell` then runs through the
-device shell (uid 2000), not root.
+If mDNS cannot find the phone, add `host=<ip>` to the `set` command. Turn it off with
+`vyzorix wdbg set enabled=false`; the pairing key is kept, so a later re-enable needs no
+code. Once ready, shell-level commands run through the device shell instead of the app's
+own shell.
 
 ## Related
 

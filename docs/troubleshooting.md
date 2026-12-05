@@ -28,7 +28,8 @@ the session lacks a permission, or the server cannot reach something it needs.
 |:--|:--|
 | Terminal disconnects | Reconnect; the shell is in `tmux` and reattaches. |
 | "Command not found" | The command is outside your session's scope, or the app is not installed. Run `vyzorix` to see what you may call. |
-| Docker is missing | Run `vyzorix wruntime set docker=true` and wait for `ready`. Open a new terminal afterwards. |
+| Docker is missing | Run `vyzorix wruntime set runtime=runsc docker=true`, poll `vyzorix wruntime` until `ready`, then open a new terminal. |
+| Wireless debugging will not pair | Enable Developer options → Wireless debugging, read a fresh code, and run `vyzorix wdbg set enabled=true code=…`; add `host=` if mDNS fails. |
 | Container is slow or killed | A phone reclaims memory. Check telemetry; the container is a personal lab, not a server with an SLA. |
 
 ## Build and deploy
