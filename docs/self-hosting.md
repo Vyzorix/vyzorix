@@ -49,8 +49,8 @@ The API listens on `http://localhost:3000`. The console is served at `/app`.
 | `ALLOWED_ORIGINS` | Your console origin. Empty means fail-closed. |
 | `VYZORIX_DOCS_BASE_URL` | Base for error `docs_url` links. |
 
-See the repository's `.env.example` and `SETUP-GUIDE.md` for the full list, including
-OAuth, email and paging providers.
+The full list, including OAuth, email and paging providers, is documented in the
+server's environment configuration.
 
 ## First run
 

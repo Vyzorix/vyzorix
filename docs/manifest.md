@@ -108,7 +108,7 @@ applies it.
 
 ## What the manifest is not
 
-- **Not a fleet description.** One manifest, one device.
+- **Not a bulk manifest.** One manifest, one device.
 - **Not a shell script.** It declares; the device enforces.
 - **Not the build recipe.** `vyzorix.build.toml` describes how to produce an artifact;
   the manifest references the result by URL and digest.

@@ -118,5 +118,4 @@ vyzorix camera --help
 ```
 
 It prints JSON, exits non-zero on failure, and shows only the commands the session may
-call. See [Using a device](android-usage.md) and the device repository's
-[`doc/CLI.md`](https://github.com/Vyzorix/vyzorix-android/blob/main/doc/CLI.md).
+call. See [Using a device](android-usage.md).

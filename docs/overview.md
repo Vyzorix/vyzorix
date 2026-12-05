@@ -24,15 +24,14 @@ couple of test units — not for large estates and not for company-owned phones.
 
 ## What it is not
 
-- **Not an MDM or an IT management tool.** Vyzorix does not manage company phones,
-  enforce policy, or lock a handset down. It gives you a Linux box on hardware you
-  already have.
+- **Not an IT management tool.** Vyzorix does not manage company phones, enforce
+  policy, or lock a handset down. It gives you a Linux box on hardware you already have.
 - **Not production infrastructure.** The container is a `proot` userspace inside an
   app. It does not have the isolation, the resource guarantees, or the availability of
   a real server or VM. Treat it as a personal lab, a home server, or a place to run
   side projects.
-- **Not a device farm.** There is no bulk fleet orchestration. One manifest targets
-  one device, by design.
+- **Not a device farm.** There is no bulk orchestration across many devices. One
+  manifest targets one device, by design.
 
 ## The pieces
 
