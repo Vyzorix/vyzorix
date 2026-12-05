@@ -15,7 +15,7 @@ It is GPL-3.0, works with SQLite or Turso, and never requires a vendor cloud.
 
 | Repository | What it does | Stack |
 |:--|:--|:--|
-| [`vyzorix`](https://github.com/Vyzorix/vyzorix-server) | This hub: the Go server, REST + GraphQL API, React console, API client and UI kit. | Go, React, TypeScript |
+| [`vyzorix-server`](https://github.com/Vyzorix/vyzorix-server) | The Go server, REST + GraphQL API, React console, API client and UI kit. | Go, React, TypeScript |
 | [`vyzorix-cli`](https://github.com/Vyzorix/vyzorix-cli) | The `vyzorix` command: login, deploy, secrets, logs, exit codes. | Go |
 | [`vyzorix-spec`](https://github.com/Vyzorix/vyzorix-spec) | The `vyzorix.toml` manifest specification and validators. | CUE / JSON Schema |
 | [`vyzorix-builder`](https://github.com/Vyzorix/vyzorix-builder) | Cross-compiles app artifacts for ARM64 and publishes them to an OCI registry. | C++17 |
