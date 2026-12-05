@@ -24,6 +24,17 @@ production infrastructure.
   revoke it at any time.
 - **No vendor cloud.** The server, console, CLI and builder are yours.
 
+## Screenshots
+
+The marketing page, in light and dark:
+
+| Light | Dark |
+|:--|:--|
+| ![Vyzorix marketing page, light](screenshots/marketing-light.png) | ![Vyzorix marketing page, dark](screenshots/marketing-dark.png) |
+
+The full console set — devices, telemetry, alerts, updates, provisioning, settings and
+account security — is in [`screenshots/`](screenshots/).
+
 ## The pieces
 
 | Repository | What it is | Stack |
