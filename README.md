@@ -1,5 +1,3 @@
-> The repositories are being consolidated under the `vyzorix` GitHub organisation. Until the transfer completes, the links below point at the current owner.
-
 # Vyzorix
 
 **A self-hosted control plane for the Android devices you own.**
@@ -17,11 +15,11 @@ It is GPL-3.0, works with SQLite or Turso, and never requires a vendor cloud.
 
 | Repository | What it does | Stack |
 |:--|:--|:--|
-| [`vyzorix`](https://github.com/VinnsEdesigner/VYZORIX) | This hub: the Go server, REST + GraphQL API, React console, API client and UI kit. | Go, React, TypeScript |
-| [`vyzorix-cli`](https://github.com/VinnsEdesigner/vyzorix-cli) | The `vyzorix` command: login, deploy, secrets, logs, exit codes. | Go |
-| [`vyzorix-spec`](https://github.com/VinnsEdesigner/vyzorix-spec) | The `vyzorix.toml` manifest specification and validators. | CUE / JSON Schema |
-| [`vyzorix-builder`](https://github.com/VinnsEdesigner/vyzorix-builder) | Cross-compiles app artifacts for ARM64 and publishes them to an OCI registry. | C++17 |
-| [`vyzorix-android`](https://github.com/VinnsEdesigner/Vyzorix-android) | The Android agent, device runtime and app container. | Kotlin / Android |
+| [`vyzorix`](https://github.com/Vyzorix/vyzorix-server) | This hub: the Go server, REST + GraphQL API, React console, API client and UI kit. | Go, React, TypeScript |
+| [`vyzorix-cli`](https://github.com/Vyzorix/vyzorix-cli) | The `vyzorix` command: login, deploy, secrets, logs, exit codes. | Go |
+| [`vyzorix-spec`](https://github.com/Vyzorix/vyzorix-spec) | The `vyzorix.toml` manifest specification and validators. | CUE / JSON Schema |
+| [`vyzorix-builder`](https://github.com/Vyzorix/vyzorix-builder) | Cross-compiles app artifacts for ARM64 and publishes them to an OCI registry. | C++17 |
+| [`vyzorix-android`](https://github.com/Vyzorix/vyzorix-android) | The Android agent, device runtime and app container. | Kotlin / Android |
 
 ## How it fits together
 
@@ -60,8 +58,8 @@ bytes the manifest references, and the server signs every command before a devic
 ## Quick start
 
 ```bash
-git clone https://github.com/VinnsEdesigner/VYZORIX.git
-cd VYZORIX
+git clone https://github.com/Vyzorix/vyzorix-server.git
+cd vyzorix-server
 cp .env.example .env
 docker compose up
 ```
