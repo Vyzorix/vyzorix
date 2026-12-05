@@ -55,6 +55,14 @@ session, and secrets travel over an encrypted channel.
 
 See [Deploying an application](deploy.md).
 
+### Provisioning
+
+Install and update applications from a git repository — GitHub, GitLab, or any git
+host — instead of opening a shell. A source tracks one branch on a schedule, and each
+device's file declares what its container should run.
+
+See [Provision from your own git repository](provisioning.md).
+
 ### Accounts and access
 
 Organizations, roles, invitation-only membership, resource-level grants, temporary
@@ -79,6 +87,9 @@ January 2027.
 Every error response carries a machine-readable `code`, a human-readable message, a
 `trace_id` that matches the `X-Trace-ID` response header, and a `docs_url` that points
 at the page for that code. See [Error codes](errors.md).
+
+Machine clients authenticate with a service account token and can reach the API from
+any machine. See [API access from any machine](api-access.md).
 
 ## Running it
 

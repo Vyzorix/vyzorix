@@ -59,6 +59,15 @@ const GROUPS = [
     ],
   },
   {
+    id: 'automation',
+    title: 'Automation',
+    illustration: 'scheduler',
+    docs: [
+      { key: 'provisioning', slug: 'provisioning', illustration: 'scheduler' },
+      { key: 'api-access', slug: 'api-access', illustration: 'serviceAccounts' },
+    ],
+  },
+  {
     id: 'android',
     title: 'Android',
     illustration: 'resources',

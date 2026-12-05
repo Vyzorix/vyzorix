@@ -73,6 +73,12 @@ secret is never written into the manifest or into the signed config.
 The server keeps the last good version. If a deploy fails at the device, the previous
 version keeps running. Re-deploying an earlier manifest restores it.
 
+## Provision from git instead
+
+If you would rather keep the manifest in a repository than run the CLI, provisioning
+reads `devices/<device-id>/vyzorix.toml` from GitHub, GitLab or any git host on a
+schedule. See [Provision from your own git repository](provisioning.md).
+
 ## Related
 
 - [The Vyzorix CLIs](cli.md) — `login`, `build`, `deploy`, `secrets`.

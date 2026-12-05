@@ -18,6 +18,11 @@ infrastructure.
 - [Accounts and sharing](accounts.md) — organizations, roles, invitations and API keys.
 - [Deploying an application](deploy.md) — from `vyzorix.toml` to a running app.
 
+## Automation
+
+- [Provision from git](provisioning.md) — host apps from GitHub, GitLab or any git host.
+- [API access](api-access.md) — reach a device from any machine with a service account.
+
 ## Android
 
 - [The Android service](android.md) — install the agent and bring a device online.

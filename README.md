@@ -60,6 +60,7 @@ The verified public documentation lives in [`docs/`](docs/README.md):
 |:--|:--|
 | Start here | [What Vyzorix is](docs/overview.md) |
 | Server | [The server](docs/server.md), [Self-hosting](docs/self-hosting.md), [Accounts and sharing](docs/accounts.md), [Deploying](docs/deploy.md) |
+| Automation | [Provision from git](docs/provisioning.md), [API access](docs/api-access.md) |
 | Android | [The Android service](docs/android.md), [Using a device](docs/android-usage.md), [The container](docs/container.md) |
 | Tools | [The CLIs](docs/cli.md), [The builder](docs/builder.md) |
 | Reference | [The manifest](docs/manifest.md), [Error codes](docs/errors.md) |

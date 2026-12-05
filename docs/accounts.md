@@ -63,6 +63,8 @@ their last use. A key is shown once, at creation.
 A service account is a non-human identity for automation. It belongs to an
 organization, acts with a chosen basic role, and carries its own scoped, rotatable
 tokens. Use one for CI or a long-running integration instead of a person's API key.
+See [API access from any machine](api-access.md) for creating a token and calling the
+API.
 
 ## Audit
 
