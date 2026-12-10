@@ -74,10 +74,10 @@ The verified public documentation lives in [`docs/`](docs/README.md):
 | Area | Pages |
 |:--|:--|
 | Start here | [What Vyzorix is](docs/overview.md), [Using the console](docs/console.md), [Glossary](docs/glossary.md) |
-| Server | [The server](docs/server.md), [Self-hosting](docs/self-hosting.md), [Accounts](docs/accounts.md), [Security](docs/security.md), [API keys](docs/api-keys.md), [Deploying](docs/deploy.md), [Credentials and secrets](docs/deploy-credentials-and-secrets.md) |
+| Server | [The server](docs/server.md), [Self-hosting](docs/self-hosting.md), [Accounts](docs/accounts.md), [Security](docs/security.md), [Organisation SSO](docs/sso.md), [API keys](docs/api-keys.md), [Deploying](docs/deploy.md), [Credentials and secrets](docs/deploy-credentials-and-secrets.md) |
 | Operations | [Telemetry](docs/telemetry.md), [Alerting](docs/alerting.md), [Updates](docs/updates.md), [Commands](docs/commands.md) |
 | Automation | [Provision from git](docs/provisioning.md), [API access](docs/api-access.md) |
-| Android | [The Android service](docs/android.md), [Using a device](docs/android-usage.md), [The container](docs/container.md), [On-device CLI](docs/device-cli.md) |
+| Android | [The Android service](docs/android.md), [Using a device](docs/android-usage.md), [The container](docs/container.md), [On-device CLI](docs/device-cli.md), [The terminal](docs/terminal.md) |
 | Tools | [The CLIs](docs/cli.md), [The builder](docs/builder.md), [Build recipe](docs/build-recipe.md) |
 | Reference | [The manifest](docs/manifest.md), [Error codes](docs/errors.md), [Troubleshooting](docs/troubleshooting.md), [Release notes](docs/releases.md) |
 

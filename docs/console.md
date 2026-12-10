@@ -24,7 +24,7 @@ The sidebar has four sections:
 | Section | Screens |
 |:--|:--|
 | **Devices** | Home, Devices, Apps, Telemetry |
-| **Operations** | Updates, Alerts, Logs, Terminal |
+| **Operations** | Assets, Alerts, Logs, Terminal |
 | **Administration** | Provisioning, Permissions, Users and access, Authentication |
 | **Developer** | API keys |
 
@@ -57,18 +57,13 @@ The organization view aggregates the latest sample from every device: health, lo
 battery and storage, with the devices that need attention first. Open a device to see its
 history. See [Telemetry](telemetry.md).
 
-## Updates
+## Assets
 
-Four tabs:
+The release console: every piece the estate runs, with the checksum each device
+verifies, what the selected device already has, and a button to install a piece.
+Choose the device at the top; use the filters and search to narrow the list.
 
-| Tab | What it shows |
-|:--|:--|
-| **Overview** | The current agent version across the organization. |
-| **Versions** | Every known release, its notes and compatibility. |
-| **Pushes** | A rollout in progress or completed, and its per-device status. |
-| **Changelog** | What changed between versions. |
-
-See [Updates and OTA](updates.md).
+See [Assets and installs](assets.md).
 
 ## Alerts
 
@@ -106,7 +101,7 @@ temporary elevation, and removes a member. See [Accounts and sharing](accounts.m
 | **Instance admins** | The people who administer the whole server, not one organization. |
 | **Authentication** | Sign-in policy for the organization, including whether MFA is required. |
 | **Default preferences** | The defaults a new member inherits: theme, time zone, date format, week start. |
-| **Settings** | Organization preferences, capabilities, membership policy, retention and notifications. |
+| **Settings** | Organization preferences, capabilities, membership policy, retention, notifications and SSO. See [Organisation SSO](sso.md). |
 
 ## Developer
 

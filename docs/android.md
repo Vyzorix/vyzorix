@@ -15,10 +15,12 @@ This page covers installing it and bringing a device online. For day-to-day use,
 | Root | Not required. A rooted phone unlocks the optional third tier. |
 | Install | Sideload only. The app targets API 28 because newer Android versions block executing binaries from app storage. |
 | Network | The phone needs to reach your server over HTTPS. |
+| Storage | The Debian userspace needs about 145 MB. With Docker and gVisor the container tier can take 900 MB or more, which Android counts as the app's data. |
 
 ## Install
 
-1. Download the latest agent APK from the device repository's releases.
+1. Download the latest agent APK from the device repository's releases, or push it from
+   **Assets** in the console if the device is already enrolled.
 2. Allow installation from your browser or file manager, and open the APK.
 3. Launch the app once. It starts its foreground service and shows a notification.
 4. Grant the permissions it asks for:
@@ -71,6 +73,11 @@ A device self-reports its tier. The server never raises the cap on that report.
 The server tracks agent releases and can push an OTA update. A device reports its
 version and update status, and a rollout can be scoped to one device or an
 organization.
+
+The **Assets** tab in the console is where everything your estate runs is published:
+the agent app itself, the Debian userspace, the on-device CLI, the wireless-debugging
+client, Docker, gVisor and the builder. It shows what a device has and installs a piece
+on it. See [Assets and installs](assets.md).
 
 ## What the agent does not do
 

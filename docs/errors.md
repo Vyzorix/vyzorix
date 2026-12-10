@@ -81,6 +81,60 @@ A proof is required but the account has no usable factor: no passkey, no MFA, an
 email delivery failed or is not configured. The action cannot proceed until a
 factor is enrolled.
 
+## Consent codes (AUTH_CONSENT_*)
+
+### AUTH_CONSENT_REQUIRED (403)
+
+The person is signed in, but has not accepted the current legal documents (the
+terms and the privacy policy the instance publishes). The console is gated: until
+the pending documents are accepted, authenticated data queries do not run.
+
+The response `details` carries the documents still to accept:
+
+```json
+{
+  "error": {
+    "code": "AUTH_CONSENT_REQUIRED",
+    "message": "accept the current legal documents to continue",
+    "details": {
+      "documents": [
+        { "kind": "terms", "version": "2026-01", "title": "Terms of service" }
+      ]
+    },
+    "trace_id": "…",
+    "docs_url": "https://vyzorix.github.io/documentation/errors/AUTH_CONSENT_REQUIRED/"
+  }
+}
+```
+
+To clear it, read the documents and record acceptance:
+
+1. `GET /v1/legal` returns the current public text of every document.
+2. `GET /v1/auth/me/consents` returns the same pending list for this account.
+3. `POST /v1/auth/me/consents` with `{ "kind": "...", "version": "..." }` records
+   acceptance of one document. Repeat for each pending document, then retry the
+   original request.
+
+This can fire mid-session, not only at sign-in: when a new version is published,
+the next request fails with this code and the console shows the consent screen
+again.
+
+The gate applies to human cookie sessions only. These are exempt:
+
+- Machine credentials: tenant API keys, service accounts and deploy credentials.
+  A terms update must not silently stop automations or deploys.
+- Device agents, which have no interactive session.
+- The paths needed to resolve consent: `/v1/legal`, `/v1/auth/me`,
+  `/v1/auth/me/consents`, `/v1/auth/logout`, `/v1/auth/refresh`,
+  `/v1/auth/csrf-token` and `/v1/auth/step-up/*`.
+
+If the server cannot read the consent store, it fails closed with
+`INTERNAL_SERVER_ERROR` (HTTP 503) rather than let an unverified session through.
+
+This code is not retryable on its own: retrying returns the same response until
+the documents are accepted. An SSO sign-in lands here too, because the session it
+creates is an ordinary human session.
+
 ## Authorization codes (AUTHZ_*)
 
 All return HTTP 403.

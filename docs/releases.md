@@ -59,8 +59,9 @@ agent.
 
 ## Console status
 
-Most console screens are live: devices, telemetry, updates, alerts, logs, permissions,
-users, service accounts, provisioning, API keys, profile and security.
+Most console screens are live: devices, telemetry, updates (including the Assets
+release console), alerts, logs, permissions, users, service accounts, provisioning, API
+keys, profile and security.
 
 Three screens are still being built:
 

@@ -15,6 +15,12 @@ Public registration and OAuth can create an *account*, but an account becomes a
    organization.
 4. Invitations expire if they are not accepted.
 
+The one exception is organisation SSO with automatic provisioning turned on: a
+person who signs in through the organisation's identity provider with a verified,
+allowed email becomes a member with the configured default role. A suspended
+member stays suspended, and an existing member keeps their current role. See
+[Organisation SSO](sso.md).
+
 ## Roles
 
 | Role | What it can do |

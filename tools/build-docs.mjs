@@ -58,6 +58,7 @@ const GROUPS = [
       { key: 'self-hosting', slug: 'self-hosting', illustration: 'credentials' },
       { key: 'accounts', slug: 'accounts', illustration: 'access' },
       { key: 'security', slug: 'security', illustration: 'mfa' },
+      { key: 'sso', slug: 'sso', illustration: 'mfa' },
       { key: 'api-keys', slug: 'api-keys', illustration: 'serviceAccounts' },
       { key: 'deploy', slug: 'deploy', illustration: 'sources' },
       {
@@ -75,6 +76,7 @@ const GROUPS = [
       { key: 'telemetry', slug: 'telemetry', illustration: 'activity' },
       { key: 'alerting', slug: 'alerting', illustration: 'members' },
       { key: 'updates', slug: 'updates', illustration: 'browse' },
+      { key: 'assets', slug: 'assets', illustration: 'resources' },
       { key: 'commands', slug: 'commands', illustration: 'providers' },
     ],
   },
@@ -96,6 +98,7 @@ const GROUPS = [
       { key: 'android-usage', slug: 'android-usage', illustration: 'activity' },
       { key: 'container', slug: 'container', illustration: 'scheduler' },
       { key: 'device-cli', slug: 'device-cli', illustration: 'serviceAccounts' },
+      { key: 'terminal', slug: 'terminal', illustration: 'terminal-overview' },
     ],
   },
   {

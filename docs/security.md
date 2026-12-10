@@ -5,10 +5,12 @@ works, how to protect it, and how to review what has happened.
 
 ## Sign-in
 
-The server supports three ways in:
+The server supports four ways in:
 
 - **Password.** Stored as a slow hash, never returned by the API.
 - **OAuth.** Google or GitHub, when the server has it configured.
+- **Organisation SSO.** The organisation's own OpenID Connect provider. See
+  [Organisation SSO](sso.md).
 - **Passkey.** A WebAuthn credential held by your device; no password to phish.
 
 If your organization requires MFA, you are sent to enrolment before the console opens.

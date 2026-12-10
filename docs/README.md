@@ -15,6 +15,7 @@ Every public Vyzorix document, grouped by task. The same list is on the
 - [Self-hosting](self-hosting.md) — requirements, configuration and first run.
 - [Accounts and sharing](accounts.md) — organizations, roles, invitations and grants.
 - [Account security](security.md) — sign-in, MFA, passkeys, sessions and step-up.
+- [Organisation SSO](sso.md) — sign in through an organisation's OpenID Connect provider.
 - [Personal API keys](api-keys.md) — scopes, quotas, rotation.
 - [Deploying an application](deploy.md) — manifest to running app.
 - [Deploy credentials and secrets](deploy-credentials-and-secrets.md) — CI tokens and the
@@ -25,6 +26,8 @@ Every public Vyzorix document, grouped by task. The same list is on the
 - [Telemetry](telemetry.md) — what is collected, and where to read it.
 - [Alerting](alerting.md) — rules, contact points, routing and on-call.
 - [Updates and OTA](updates.md) — versions and rollouts.
+- [Assets and installs](assets.md) — read the published releases, see what a device has, and
+  push an asset to it.
 - [Commands](commands.md) — risk tiers, confirmation and delivery.
 
 ## Automation
@@ -38,6 +41,7 @@ Every public Vyzorix document, grouped by task. The same list is on the
 - [Using a device](android-usage.md) — terminal, apps, Docker, USB and telemetry.
 - [The Debian container](container.md) — the Linux environment on the phone.
 - [The on-device CLI](device-cli.md) — the full command index.
+- [The terminal](terminal.md) — the CLI, toolbar, keys, recordings and the container filesystem.
 
 ## Tools
 

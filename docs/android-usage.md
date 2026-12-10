@@ -49,7 +49,10 @@ exits, and `autostart` brings it up with the container.
 ## Docker
 
 Docker is not bundled. The device downloads the runtime and the engine on demand and
-installs them into the container:
+installs them into the container. You can also install Docker and gVisor from **Assets** in the console; see
+[Assets and installs](assets.md). Docker is not small: the full container tier can take
+900 MB or more once extracted, which Android counts as the app's data. Check free space
+first. From the device CLI:
 
 ```bash
 # 1. Ask for the runsc runtime with Docker. Docker needs runsc.
