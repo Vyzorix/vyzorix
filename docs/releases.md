@@ -8,7 +8,7 @@ What has shipped, what version each piece is on, and what is still being built.
 |:--|:--|:--|
 | Deploy CLI | `v0.1.2` | [`vyzorix-cli` releases](https://github.com/Vyzorix/vyzorix-cli/releases) |
 | Manifest spec | `v0.2.0` | [`vyzorix-spec`](https://github.com/Vyzorix/vyzorix-spec) |
-| Server | `app-v0.1.0` | [`vyzorix-server` releases](https://github.com/Vyzorix/vyzorix-server/releases) |
+| Server | `v0.1.0` | [`vyzorix-server` releases](https://github.com/Vyzorix/vyzorix-server/releases) |
 | Builder | tracks `main` | [`vyzorix-builder`](https://github.com/Vyzorix/vyzorix-builder) |
 | Android agent | tagged builds | [`vyzorix-android`](https://github.com/Vyzorix/vyzorix-android) |
 
@@ -21,6 +21,24 @@ vyzorix-builder --version
 
 The console shows the agent version a device reports under **Devices → (device) →
 Overview** and across the organization under **Updates → Overview**.
+
+## Server v0.1.0 — sharded telemetry and 500k capacity
+
+The server is now tagged `v0.1.0`. This release moves telemetry to a sharded, batched
+and tiered path and raises the connection target to 500,000.
+
+- Sharded telemetry across DB0 plus N telemetry shards, with `org_shard_map` pins and
+  hot-org device splitting.
+- Per-shard circuit breaker and graceful degradation: a down shard degrades reads and
+  buffers writes instead of failing the estate.
+- Compact telemetry rows, `json_each` batch inserts, per-tier rollups and retention.
+- Instance metrics JSON API and a Runtime metrics panel in the instance-admin console.
+- VM-derived limits: `WS_MAX_CONNECTIONS=0` sizes from `RLIMIT_NOFILE` and supports up
+  to 500,000 WebSockets. Verified at 99,982 concurrent connections, 100,000 frames
+  persisted and 0 drops on a 16 GB / 4 vCPU VM.
+
+See the [server changelog](https://github.com/Vyzorix/vyzorix-server/blob/main/CHANGELOG.md)
+and the [v0.1.0 release](https://github.com/Vyzorix/vyzorix-server/releases/tag/v0.1.0).
 
 ## v0.1.0 — the first developer release
 
