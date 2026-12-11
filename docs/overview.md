@@ -76,6 +76,5 @@ server the phone may not be able to reach.
 
 ## Status
 
-The server, the deploy CLI, the ARM64 builder and the Android agent are available now.
-The web console launches in **January 2027**. Until then, the REST API and the CLI are
-the supported surfaces.
+The server, the web console, the deploy CLI, the ARM64 builder and the Android agent are
+available now.

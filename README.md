@@ -85,11 +85,11 @@ The same pages are published at **<https://vyzorix.github.io/documentation/>**.
 
 ## Status
 
-The server, the deploy CLI, the ARM64 builder and the Android agent are available now.
-The web console launches in **January 2027**.
+The server, the web console, the deploy CLI, the ARM64 builder and the Android agent are
+available now.
 
-> **Self-hosting note.** The `vyzorix-server` repository becomes private after launch.
-> Clone or fork it while it is public if you want to self-host from source.
+> **All Vyzorix code is public.** Clone or fork any Vyzorix repository, including
+> `vyzorix-server`, at any time.
 
 ## Security
 

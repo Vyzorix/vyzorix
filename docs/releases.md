@@ -76,8 +76,7 @@ Three screens are still being built:
 - SQLite is the supported single-node backend; use Turso for a managed multi-instance
   setup.
 - A `proot` container is a personal lab, not production infrastructure.
-- The server repository becomes private after launch; clone or fork it while it is
-  public.
+- All Vyzorix code is public; clone or fork the server repository at any time.
 
 ## Release process
 

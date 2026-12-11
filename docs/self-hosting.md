@@ -3,10 +3,8 @@
 You can run the server and the web console yourself, from this repository, with SQLite
 or Turso. This page is the short path; the full setup guide is in the repository.
 
-> **After launch, the server repository becomes private.** Clone or fork
-> `vyzorix-server` while it is public if you want to self-host from source.
-> Self-hosting the server and console will remain supported, but the source will no
-> longer be open.
+> **All Vyzorix code is public.** Clone or fork any Vyzorix repository, including
+> `vyzorix-server`, at any time.
 
 ## Requirements
 
