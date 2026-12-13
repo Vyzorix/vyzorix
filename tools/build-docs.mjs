@@ -81,6 +81,14 @@ const GROUPS = [
     ],
   },
   {
+    id: 'marketing',
+    title: 'Marketing',
+    illustration: 'activity',
+    docs: [
+      { key: 'marketing-facebook', slug: 'marketing-facebook', illustration: 'activity' },
+    ],
+  },
+  {
     id: 'automation',
     title: 'Automation',
     illustration: 'scheduler',

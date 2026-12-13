@@ -30,6 +30,11 @@ Every public Vyzorix document, grouped by task. The same list is on the
   push an asset to it.
 - [Commands](commands.md) — risk tiers, confirmation and delivery.
 
+## Marketing
+
+- [Publishing to a Facebook Page](marketing-facebook.md) — connect a Page, then write,
+  schedule and publish posts.
+
 ## Automation
 
 - [Provision from git](provisioning.md) — host apps from GitHub, GitLab or any git host.
