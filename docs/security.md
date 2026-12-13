@@ -37,6 +37,12 @@ Three factors are available, and you can hold more than one:
 Enrol from **Profile → Security**. Store backup codes offline; each works once. If you
 lose every factor, an organization admin can help you recover access.
 
+After a successful code, the browser is **trusted for 30 days** (the
+`trusted_browser_days` preference, 1–3650), so the same browser is not asked again.
+Signing in with an SSO provider — Google, GitHub or an organisation's OIDC — is
+treated as the second factor; a deployment that wants the app code after SSO too can
+set `MFA_TRUST_SSO=false` on the server.
+
 ## Step-up
 
 Some actions are sensitive enough to ask for a fresh proof even when you are already

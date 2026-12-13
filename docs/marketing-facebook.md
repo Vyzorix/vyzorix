@@ -71,7 +71,8 @@ The page displays only whether a secret and a token are present.
 The **Page feed** tab reads the Page through Graph, so it shows **every** post —
 including posts written on Facebook itself. For each post you can:
 
-- react as the Page (LIKE, LOVE, WOW, HAHA, SAD, ANGRY),
+- like or unlike the post as the Page (Facebook's API only exposes Like for Pages;
+  other reaction types need a user token),
 - comment as the Page, like or delete a comment,
 - share the post to the Page's feed,
 - edit the message, or delete the post from Facebook.
